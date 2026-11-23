@@ -131,7 +131,7 @@ function handlePayment_(paymentId) {
     camp.chatworkUrl ? '送信済み' : '送信済み（招待URLなし）', source]);
 
   const lines = [
-    ':tada: 1日Camp に申込みがありました',
+    ':tada: ' + camp.kind + ' に申込みがありました',
     '日程：' + camp.label,
     '氏名：' + (buyer.name || '（不明）'),
     'メール：' + (buyer.email || '（不明）'),
@@ -149,8 +149,10 @@ function campInfo_(item) {
   const ev = d.event || {};
   const online = (ev.event_location_types || []).indexOf('IN_PERSON') === -1;
   const venueMatch = (d.description || '').match(/対面開催・([^）]+)）/);
-  // チケット説明文の「1日Camp ○○編」から回の名前を取る（Codex回とClaude Code回でメール文面を変えるため）
-  const editionMatch = (d.description || '').match(/1日Camp\s*([^（(]+?編)/);
+  // チケット名に「半日Camp」とあれば半日Camp、それ以外は1日Camp
+  const kind = /半日Camp/.test(d.name) ? '半日Camp' : '1日Camp';
+  // チケット説明文の「1日Camp ○○編」「半日Camp ○○編」から回の名前を取る（Codex回とClaude Code回でメール文面を変えるため）
+  const editionMatch = (d.description || '').match(/(?:1日|半日)Camp\s*([^（(]+?編)/);
 
   let chatworkUrl = '';
   const attrs = item.custom_attribute_values || {};
@@ -159,7 +161,8 @@ function campInfo_(item) {
   });
 
   return {
-    label: d.name.replace(/^ホリエモンAI学校1日Camp\s*/, ''),
+    kind: kind,
+    label: d.name.replace(/^ホリエモンAI学校(?:1日|半日)Camp\s*/, ''),
     online: online,
     venue: venueMatch ? venueMatch[1] : '',
     edition: editionMatch ? editionMatch[1] : 'Claude Code/Cowork編',
@@ -247,7 +250,7 @@ function remaining_(variationId, locationId) {
 }
 
 function sendThanksMail_(buyer, camp) {
-  const subject = '【ホリエモンAI学校】1日Camp お申込み完了のご案内（' + camp.label + '）';
+  const subject = '【ホリエモンAI学校】' + camp.kind + ' お申込み完了のご案内（' + camp.label + '）';
   const place = camp.online
     ? 'オンライン（全国から参加可能）'
     : '対面' + (camp.venue ? '（会場：' + camp.venue + '）' : '');
@@ -268,7 +271,7 @@ function sendThanksMail_(buyer, camp) {
   const body = [
     (buyer.name ? buyer.name + ' 様' : 'お申込みいただいた皆さま'),
     '',
-    'このたびは、ホリエモンAI学校「1日Camp ' + camp.edition + '」にお申込みいただき、誠にありがとうございます。',
+    'このたびは、ホリエモンAI学校「' + camp.kind + ' ' + camp.edition + '」にお申込みいただき、誠にありがとうございます。',
     '以下の内容でお申込みを承りました。',
     '',
     '■ 開催日時：' + camp.dateText,
