@@ -53,7 +53,12 @@ function doGet(e) {
     SOURCE_KEYS.forEach(function (k) {
       if (p[k]) metadata[k] = String(p[k]).slice(0, 255);
     });
-    const order = { location_id: LOCATION_ID, line_items: [{ catalog_object_id: p.v, quantity: '1' }] };
+    // auto_apply_taxes: 商品に付けた「消費税10%（内税）」を領収書に出す。金額は変わらない。
+    const order = {
+      location_id: LOCATION_ID,
+      line_items: [{ catalog_object_id: p.v, quantity: '1' }],
+      pricing_options: { auto_apply_taxes: true },
+    };
     if (Object.keys(metadata).length) order.metadata = metadata;
     const link = square_('POST', '/online-checkout/payment-links', {
       idempotency_key: Utilities.getUuid(),
