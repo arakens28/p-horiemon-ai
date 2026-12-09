@@ -299,6 +299,9 @@
 
     /* ===== PAST MATERIALS ===== */
     .past { background: var(--gray-light); }
+    .lec-fig { max-width:980px; margin:40px auto 0; border-radius:16px; overflow:hidden; box-shadow:0 12px 48px rgba(0,0,0,.12); border:1px solid var(--gray-mid); background:#fff; }
+    .lec-fig img { width:100%; height:auto; display:block; }
+    .lec-em { color:var(--red); }
     .trial-card { background:#fff; border-radius:20px; padding:22px 24px; box-shadow:0 24px 64px rgba(0,0,0,.14); border:1px solid var(--gray-mid); }
     .trial-head { display:grid; grid-template-columns:44% 1fr; gap:16px; align-items:center; margin-bottom:16px; }
     .trial-thumb { position:relative; border-radius:10px; overflow:hidden; aspect-ratio:16/9; background:#000; }
@@ -635,7 +638,7 @@
         <div class="feature-card-num">02</div>
         <span class="tag">約400講義・見放題</span>
         <h3>オンライン講義が<br>受講し放題</h3>
-        <p>ホリエモンAI学校の受講用アカウントで、約400講義を24時間365日、好きなタイミングで受講できます。</p>
+        <p>ホリエモンAI学校の受講用アカウントで、約400講義を24時間365日、好きなタイミングで受講できます。AIの進化にあわせて毎月20講義を追加しています。</p>
         <dl class="svc-vendors">
           <dt>OpenAI</dt><dd>ChatGPT／Codex</dd>
           <dt>Google</dt><dd>Gemini／NotebookLM など</dd>
@@ -665,6 +668,20 @@
         </ul>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ===== LECTURES（オンライン講義） ===== -->
+<section class="section" id="lectures" style="background:var(--gray-light)">
+  <div class="container">
+    <div class="text-center fade-up">
+      <span class="section-label">Online Lectures</span>
+      <h2 class="section-title">約400のオンライン講義が<br>受講し放題</h2>
+      <p class="section-sub">しかも、AIの進化にあわせて<strong class="lec-em">毎月20講義</strong>を追加。<br>最新のAIを、いつでも自分のペースで学べます。</p>
+    </div>
+    <figure class="lec-fig fade-up">
+      <img src="/keiei/lectures.webp" width="1312" height="825" loading="lazy" decoding="async" alt="ホリエモンAI学校のオンライン講義一覧（ChatGPT・Claude・Codex・DXなど）">
+    </figure>
   </div>
 </section>
 
