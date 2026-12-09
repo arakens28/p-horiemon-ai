@@ -948,7 +948,7 @@
 
 <script>
   // 録画説明会（オートウェビナー）の準備ができたら true にする（体験ボタン・セクションが表示される）
-  const WEBINAR_READY = false || location.hash === '#preview-trial';
+  const WEBINAR_READY = true;
   document.querySelectorAll('.js-webinar').forEach(el => { el.hidden = !WEBINAR_READY; });
   document.querySelectorAll('.js-webinar-off').forEach(el => { el.hidden = WEBINAR_READY; });
 
