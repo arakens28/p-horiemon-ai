@@ -299,6 +299,44 @@
 
     /* ===== PAST MATERIALS ===== */
     .past { background: var(--gray-light); }
+    .svc-block .section-title { margin-bottom:12px; }
+    .cal { max-width:560px; margin:40px auto 0; background:#fff; border-radius:20px; padding:24px; box-shadow:0 12px 48px rgba(0,0,0,.1); border:1px solid var(--gray-mid); }
+    .cal-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; font-weight:900; font-size:17px; }
+    .cal-head small { font-size:12px; color:var(--gray-text); font-weight:700; }
+    .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; }
+    .cal-grid b { font-size:12px; color:var(--gray-text); padding-bottom:4px; }
+    .cal-grid span { font-size:14px; padding:8px 0; border-radius:8px; color:#999; line-height:1.2; }
+    .cal-grid span.is-on { background:var(--red); color:#fff; font-weight:900; }
+    .cal-grid span.is-night { background:var(--black); }
+    .cal-grid span small { display:block; font-size:9px; font-weight:700; margin-top:2px; }
+    .cal-chips { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:18px; }
+    .cal-chips span { font-size:13px; font-weight:700; background:var(--red-bg); color:var(--red); border-radius:99px; padding:4px 14px; }
+    .tl { max-width:760px; margin:40px auto 0; background:#fff; border-radius:20px; padding:28px 28px 20px; box-shadow:0 12px 48px rgba(0,0,0,.1); border:1px solid var(--gray-mid); }
+    .tl-scale { display:flex; justify-content:space-between; margin-left:132px; font-size:12px; color:var(--gray-text); font-weight:700; margin-bottom:8px; }
+    .tl-row { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
+    .tl-row em { font-style:normal; font-weight:900; font-size:15px; width:116px; flex-shrink:0; }
+    .tl-track { position:relative; flex:1; height:44px; background:var(--gray-light); border-radius:10px; }
+    .tl-track i { position:absolute; top:0; bottom:0; display:flex; align-items:center; justify-content:center; font-style:normal; font-weight:900; font-size:14px; color:#fff; background:var(--red); border-radius:10px; white-space:nowrap; }
+    .tl-track i.is-half { background:var(--black); }
+    .tl-note { font-size:12px; color:var(--gray-text); text-align:right; }
+    .chats { max-width:820px; margin:40px auto 0; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .chat { background:#fff; border-radius:20px; padding:24px; box-shadow:0 12px 48px rgba(0,0,0,.08); border:1px solid var(--gray-mid); }
+    .chat-t { font-weight:900; font-size:18px; display:flex; align-items:center; gap:8px; }
+    .chat-ic { width:32px; height:32px; border-radius:50%; background:var(--line-green); display:inline-flex; align-items:center; justify-content:center; font-size:16px; }
+    .chat-s { font-size:13px; color:var(--gray-text); margin:2px 0 16px 40px; }
+    .chat-note { text-align:center; font-size:12px; color:var(--gray-text); margin-top:14px; }
+    .bub { font-size:14px; background:var(--gray-light); border-radius:14px 14px 14px 4px; padding:10px 14px; margin-bottom:10px; max-width:88%; line-height:1.6; }
+    .bub.is-me { background:#c8f5d8; border-radius:14px 14px 4px 14px; margin-left:auto; }
+    @media (max-width: 768px) {
+      .chats { grid-template-columns:1fr; }
+      .tl { padding:20px 16px 14px; }
+      .tl-scale { margin-left:0; }
+      .tl-row { flex-direction:column; align-items:stretch; gap:6px; }
+      .tl-row em { width:auto; font-size:14px; }
+      .tl-track { flex:none; height:40px; }
+      .tl-track i { font-size:12px; }
+      .cal { padding:18px 14px; }
+    }
     .lec-fig { max-width:980px; margin:40px auto 0; border-radius:16px; overflow:hidden; box-shadow:0 12px 48px rgba(0,0,0,.12); border:1px solid var(--gray-mid); background:#fff; }
     .lec-fig img { width:100%; height:auto; display:block; }
     .lec-em { color:var(--red); }
@@ -614,74 +652,79 @@
 </section>
 
 
-<!-- ===== SERVICES（4つの提供内容） ===== -->
-<section class="section features" id="services">
+<!-- ===== 提供内容 01：オンライン定例会 ===== -->
+<section class="section svc-block" id="services">
   <div class="container">
     <div class="text-center fade-up">
-      <span class="section-label">Services</span>
-      <h2 class="section-title">AI経営塾の4つの提供内容</h2>
+      <span class="section-label">01 Online Meeting</span>
+      <h2 class="section-title">月2回の<br>オンライン定例会</h2>
+      <p class="section-sub">昼・夜など回ごとに時間帯を変えて開催。<br>参加できない回も、<strong class="lec-em">録画を後日お届け</strong>します。</p>
     </div>
-
-    <div class="features-grid">
-      <div class="feature-card fade-up">
-        <div class="feature-card-num">01</div>
-        <span class="tag">月2回・オンライン</span>
-        <h3>オンライン定例会</h3>
-        <ul class="svc-list">
-          <li>月2回、オンラインで開催</li>
-          <li>昼間・夜間など、時間帯は回によって異なります</li>
-          <li>開催日程は前月にカレンダー形式で公開</li>
-          <li>録画は後日配布</li>
-        </ul>
+    <div class="cal fade-up" aria-hidden="true">
+      <div class="cal-head"><span>定例会カレンダー</span><small>前月に公開</small></div>
+      <div class="cal-grid">
+        <b>日</b><b>月</b><b>火</b><b>水</b><b>木</b><b>金</b><b>土</b>
+        <span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="is-on">10<small>昼の回</small></span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span class="is-on is-night">24<small>夜の回</small></span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
       </div>
-      <div class="feature-card fade-up">
-        <div class="feature-card-num">02</div>
-        <span class="tag">約400講義・見放題</span>
-        <h3>オンライン講義が<br>受講し放題</h3>
-        <p>ホリエモンAI学校の受講用アカウントで、約400講義を24時間365日、好きなタイミングで受講できます。AIの進化にあわせて毎月20講義を追加しています。</p>
-        <dl class="svc-vendors">
-          <dt>OpenAI</dt><dd>ChatGPT／Codex</dd>
-          <dt>Google</dt><dd>Gemini／NotebookLM など</dd>
-          <dt>Anthropic</dt><dd>Claude／Claude Cowork／Claude Code</dd>
-          <dt>Microsoft</dt><dd>Microsoft 365／Copilot Chat／Copilot／Power Automate（クラウド版）</dd>
-        </dl>
-        <p class="svc-small">その他、さまざまな生成AIサービスや業務自動化の講義があります。</p>
-      </div>
-      <div class="feature-card fade-up">
-        <div class="feature-card-num">03</div>
-        <span class="tag">1日・半日</span>
-        <h3>短期集中講座への参加</h3>
-        <p>定例会や動画講義とは別に、短期集中講座にも参加できます。</p>
-        <ul class="svc-list">
-          <li>1日集中講座：9:00〜18:00</li>
-          <li>半日集中講座：13:00〜17:00</li>
-        </ul>
-        <p class="svc-small">講座によって開催時間・テーマは異なります。</p>
-      </div>
-      <div class="feature-card fade-up">
-        <div class="feature-card-num">04</div>
-        <span class="tag">2種類</span>
-        <h3>LINE相談窓口</h3>
-        <ul class="svc-list">
-          <li><strong>LINEオープンチャット</strong><br>参加者全員のコミュニティで相談・情報交換</li>
-          <li><strong>LINE公式アカウント</strong><br>1対1の個別相談</li>
-        </ul>
-      </div>
+      <div class="cal-chips"><span>オンライン開催</span><span>録画を後日配布</span><span>日程は前月に公開</span></div>
     </div>
   </div>
 </section>
 
-<!-- ===== LECTURES（オンライン講義） ===== -->
-<section class="section" id="lectures" style="background:var(--gray-light)">
+<!-- ===== 提供内容 02：オンライン講義 ===== -->
+<section class="section svc-block" id="lectures" style="background:var(--gray-light)">
   <div class="container">
     <div class="text-center fade-up">
-      <span class="section-label">Online Lectures</span>
+      <span class="section-label">02 Online Lectures</span>
       <h2 class="section-title">約400のオンライン講義が<br>受講し放題</h2>
       <p class="section-sub">しかも、AIの進化にあわせて<strong class="lec-em">毎月20講義</strong>を追加。<br>最新のAIを、いつでも自分のペースで学べます。</p>
     </div>
     <figure class="lec-fig fade-up">
       <img src="/keiei/lectures.webp" width="1312" height="825" loading="lazy" decoding="async" alt="ホリエモンAI学校のオンライン講義一覧（ChatGPT・Claude・Codex・DXなど）">
     </figure>
+  </div>
+</section>
+
+<!-- ===== 提供内容 03：短期集中講座 ===== -->
+<section class="section svc-block" id="intensive">
+  <div class="container">
+    <div class="text-center fade-up">
+      <span class="section-label">03 Intensive Course</span>
+      <h2 class="section-title">短期集中講座にも<br>参加できる</h2>
+      <p class="section-sub">定例会や動画とは別に、<strong class="lec-em">1日・半日</strong>で集中して学ぶ講座に参加できます。</p>
+    </div>
+    <div class="tl fade-up" aria-hidden="true">
+      <div class="tl-scale"><span>9:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div>
+      <div class="tl-row"><em>1日集中講座</em><div class="tl-track"><i style="left:0;width:100%">9:00〜18:00</i></div></div>
+      <div class="tl-row"><em>半日集中講座</em><div class="tl-track"><i class="is-half" style="left:44.4%;width:44.4%">13:00〜17:00</i></div></div>
+      <p class="tl-note">※ 講座によって開催時間・テーマは異なります</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 提供内容 04：LINE相談窓口 ===== -->
+<section class="section svc-block" id="line" style="background:var(--gray-light)">
+  <div class="container">
+    <div class="text-center fade-up">
+      <span class="section-label">04 LINE Support</span>
+      <h2 class="section-title">2種類の<br>LINE相談窓口</h2>
+      <p class="section-sub">経営者仲間との情報交換も、<strong class="lec-em">1対1の個別相談</strong>も、LINEでいつでも。</p>
+    </div>
+    <div class="chats fade-up">
+      <div class="chat">
+        <p class="chat-t"><span class="chat-ic">👥</span>LINEオープンチャット</p>
+        <p class="chat-s">参加者全員のコミュニティ</p>
+        <div class="bub">AIエージェント、みなさん社内でどう使ってますか？</div>
+        <div class="bub is-me">うちは営業日報の集計を任せてます</div>
+      </div>
+      <div class="chat">
+        <p class="chat-t"><span class="chat-ic">💬</span>LINE公式アカウント</p>
+        <p class="chat-s">1対1の個別相談</p>
+        <div class="bub is-me">全社のAI導入計画、何から始めればいいですか？</div>
+        <div class="bub">まず業務の棚卸しから一緒に整理しましょう</div>
+      </div>
+    </div>
+    <p class="chat-note fade-up">※ やりとりはイメージです</p>
   </div>
 </section>
 
