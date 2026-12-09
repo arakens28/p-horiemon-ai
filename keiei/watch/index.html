@@ -11,7 +11,7 @@
   <!-- End Google Tag Manager -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
-  <title>AI経営塾 無料体験講義（視聴ページ）</title>
+  <title>AI経営塾 定例会 無料体験（視聴ページ）</title>
   <link rel="icon" type="image/png" href="/keiei/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K27M7VKP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <div class="top"><span>AI経営塾</span> 無料体験講義</div>
+  <div class="top"><span>AI経営塾</span> 定例会 無料体験</div>
   <main class="wrap" id="kw" data-api="https://horiemon.ai/wp-json/horiemon/v1/">
     <div class="stage">
       <video id="kv" playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none"></video>
@@ -61,7 +61,7 @@
       <a class="btn" id="kjoin" href="https://lin.ee/vv6fIon" target="_blank" rel="noopener"><span class="line-ico">LINE</span>LINEで入会・相談する</a>
       <a class="sub" href="/keiei/">AI経営塾のご案内を見る</a>
     </div>
-    <p class="note">録画した講義を、決まった時刻に配信しています。早送りはできません。</p>
+    <p class="note">録画した定例会を、決まった時刻に配信しています。早送りはできません。</p>
   </main>
 <script>
 (function(){
@@ -74,7 +74,7 @@ function len(){return (v.duration&&isFinite(v.duration))?Math.min(S.dur,v.durati
 function pad(n){return (n<10?'0':'')+n}
 function hms(s){s=Math.max(0,Math.ceil(s));var h=Math.floor(s/3600),mi=Math.floor(s%3600/60);return (h?h+'時間':'')+(h||mi?mi+'分':'')+pad(s%60)+'秒'}
 function track(ev){var p=new URLSearchParams({t:t||'',ev:ev});fetch(api+'keiei-webinar-track',{method:'POST',body:p,keepalive:true}).catch(function(){})}
-function end(){if(fin)return;fin=true;on=false;ov.hidden=false;b.hidden=true;m.textContent='講義は終了しました。ご覧いただき、ありがとうございました。'}
+function end(){if(fin)return;fin=true;on=false;ov.hidden=false;b.hidden=true;m.textContent='定例会は終了しました。ご覧いただき、ありがとうございました。'}
 function load(cb){if(busy)return;busy=true;lastLoad=Date.now();
 fetch(api+'keiei-webinar-session?t='+encodeURIComponent(t||'')+'&_='+Date.now(),{cache:'no-store'}).then(function(r){
 if(r.status===404){busy=false;m.textContent='視聴ページが見つかりませんでした。お申し込み時のメールのリンクから開いてください。';return}

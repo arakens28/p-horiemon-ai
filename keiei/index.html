@@ -503,7 +503,7 @@
         </p>
         <div class="hero-actions">
           <a href="https://lin.ee/vv6fIon" class="btn btn-line btn-lg"><span class="line-ico">LINE</span>LINEで入会する →</a>
-          <a href="#trial" class="btn btn-outline js-webinar" hidden>講義を無料で体験する</a>
+          <a href="#trial" class="btn btn-outline js-webinar" hidden>定例会を無料で体験する</a>
           <a href="#services" class="btn btn-outline js-webinar-off">サービス内容を見る</a>
         </div>
         <p class="hero-note">※ 定例会はオンライン開催。録画は後日配布します。</p>
@@ -512,12 +512,12 @@
         <div class="trial-card">
           <div class="trial-head">
             <div class="trial-thumb">
-              <img src="https://horiemon.ai/wp-content/uploads/2026/12/keiei-trial-poster.jpg" width="1280" height="720" alt="AI経営塾の講義「AIとDXの違い」">
+              <img src="https://horiemon.ai/wp-content/uploads/2026/12/keiei-trial-poster.jpg" width="1280" height="720" alt="AI経営塾 定例会「AIとDXの違い」">
               <span class="trial-badge">無料</span>
             </div>
             <div>
-              <p class="trial-card-t">AI経営塾の講義を<br>無料で体験する</p>
-              <p class="trial-card-s">過去の講義（52分）を毎日配信</p>
+              <p class="trial-card-t">AI経営塾の定例会を<br>無料で体験する</p>
+              <p class="trial-card-s">過去の定例会（52分）を毎日配信</p>
             </div>
           </div>
           <form class="trial-form" id="trialForm" data-api="https://horiemon.ai/wp-json/horiemon/v1/keiei-webinar-register" novalidate>
@@ -530,7 +530,7 @@
           <input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" class="tf-hp">
           <button type="submit" class="btn btn-primary btn-lg">無料で体験する</button>
           <p class="tf-err" role="alert" hidden></p>
-          <p class="tf-note">録画した講義を、毎日決まった時刻に配信しています。<br>ご入力内容は<a href="https://horiemon.ai/privacypolicy/" target="_blank" rel="noopener">プライバシーポリシー</a>に基づき取り扱います。</p>
+          <p class="tf-note">録画した定例会を、毎日決まった時刻に配信しています。<br>ご入力内容は<a href="https://horiemon.ai/privacypolicy/" target="_blank" rel="noopener">プライバシーポリシー</a>に基づき取り扱います。</p>
       </form>
       <div class="trial-done" hidden>
           <p class="trial-done-t">お申し込みありがとうございます</p>
@@ -873,7 +873,7 @@
     <p class="cta-desc">ご入会・お問い合わせは公式LINEから。<br>今なら6ヶ月分の一括前払いで、入会金10万円が無料です。</p>
     <div class="cta-actions">
       <a href="https://lin.ee/vv6fIon" class="btn btn-line btn-lg"><span class="line-ico">LINE</span>LINEで入会する →</a>
-      <a href="#trial" class="btn btn-outline js-webinar" hidden style="color:#fff;border-color:#fff;">講義を無料で体験する</a>
+      <a href="#trial" class="btn btn-outline js-webinar" hidden style="color:#fff;border-color:#fff;">定例会を無料で体験する</a>
     </div>
     <p class="cta-note">※ 経営者限定・審査制です。友だち追加後、メッセージで審査のご案内をお送りします。</p>
   </div>
@@ -939,7 +939,7 @@
   document.querySelectorAll('.js-webinar').forEach(el => { el.hidden = !WEBINAR_READY; });
   document.querySelectorAll('.js-webinar-off').forEach(el => { el.hidden = WEBINAR_READY; });
 
-  // 無料体験講義の申込フォーム（受付は horiemon.ai の snippet 140）。開催時刻は snippet の times と同じにする
+  // 定例会の無料体験の申込フォーム（受付は horiemon.ai の snippet 140）。開催時刻は snippet の times と同じにする
   (function(){
     var f=document.getElementById('trialForm'); if(!f) return;
     var T=['12:00','19:00','21:00'],STEP=900,W=['日','月','火','水','木','金','土'];
