@@ -337,6 +337,14 @@
       .tl-track i { font-size:12px; }
       .cal { padding:18px 14px; }
     }
+    .phones { display:flex; justify-content:center; gap:56px; margin:44px auto 0; flex-wrap:wrap; }
+    .phone-wrap { margin:0; text-align:center; }
+    .phone { position:relative; width:270px; padding:12px; background:#111; border-radius:44px; box-shadow:0 24px 60px rgba(0,0,0,.25), inset 0 0 0 2px #333; }
+    .phone img { display:block; width:100%; height:auto; aspect-ratio:413/784; object-fit:cover; object-position:top; border-radius:32px; background:#fff; }
+    .phone-notch { position:absolute; top:12px; left:50%; transform:translateX(-50%); width:96px; height:22px; background:#111; border-radius:0 0 14px 14px; z-index:1; }
+    .phone-wrap figcaption { margin-top:18px; font-size:13px; color:var(--gray-text); }
+    .phone-wrap figcaption b { display:block; font-size:18px; color:var(--black); font-weight:900; margin-bottom:2px; }
+    @media (max-width: 768px) { .phones { gap:28px; } .phone { width:240px; } }
     .lec-fig { max-width:980px; margin:40px auto 0; border-radius:16px; overflow:hidden; box-shadow:0 12px 48px rgba(0,0,0,.12); border:1px solid var(--gray-mid); background:#fff; }
     .lec-fig img { width:100%; height:auto; display:block; }
     .lec-em { color:var(--red); }
@@ -704,21 +712,16 @@
       <h2 class="section-title">2種類の<br>LINE相談窓口</h2>
       <p class="section-sub">経営者仲間との情報交換も、<strong class="lec-em">1対1の個別相談</strong>も、LINEでいつでも。</p>
     </div>
-    <div class="chats fade-up">
-      <div class="chat">
-        <p class="chat-t"><span class="chat-ic">👥</span>LINEオープンチャット</p>
-        <p class="chat-s">参加者全員のコミュニティ</p>
-        <div class="bub">AIエージェント、みなさん社内でどう使ってますか？</div>
-        <div class="bub is-me">うちは営業日報の集計を任せてます</div>
-      </div>
-      <div class="chat">
-        <p class="chat-t"><span class="chat-ic">💬</span>LINE公式アカウント</p>
-        <p class="chat-s">1対1の個別相談</p>
-        <div class="bub is-me">全社のAI導入計画、何から始めればいいですか？</div>
-        <div class="bub">まず業務の棚卸しから一緒に整理しましょう</div>
-      </div>
+    <div class="phones fade-up">
+      <figure class="phone-wrap">
+        <div class="phone"><span class="phone-notch"></span><img src="/keiei/line-openchat.webp" width="413" height="784" loading="lazy" decoding="async" alt="LINEオープンチャットの画面（定例会や新着講義のお知らせ）"></div>
+        <figcaption><b>LINEオープンチャット</b>参加者全員のコミュニティ</figcaption>
+      </figure>
+      <figure class="phone-wrap">
+        <div class="phone"><span class="phone-notch"></span><img src="/keiei/line-official.webp" width="415" height="788" loading="lazy" decoding="async" alt="LINE公式アカウントの画面（定例会や講座のご案内）"></div>
+        <figcaption><b>LINE公式アカウント</b>1対1の個別相談</figcaption>
+      </figure>
     </div>
-    <p class="chat-note fade-up">※ やりとりはイメージです</p>
   </div>
 </section>
 
