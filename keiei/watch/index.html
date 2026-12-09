@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-K27M7VKP');</script>
+  <!-- End Google Tag Manager -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>AI経営塾 無料体験講義（視聴ページ）</title>
+  <link rel="icon" type="image/png" href="/keiei/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; color: #1a1a1a; background: #111; line-height: 1.75; font-feature-settings: "palt"; }
+    a { color: inherit; text-decoration: none; }
+    :root { --red: #e8001c; --line: #06c755; }
+    .top { background: #000; padding: 14px 16px; text-align: center; color: #fff; font-weight: 900; font-size: 15px; letter-spacing: .04em; }
+    .top span { color: var(--red); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+    .stage { position: relative; background: #000; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; }
+    .stage video { width: 100%; height: 100%; display: block; background: #000; }
+    .ov { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(0,0,0,.82); color: #fff; text-align: center; padding: 16px; }
+    .ov[hidden] { display: none; }
+    .tag { font-size: 12px; font-weight: 700; background: var(--red); border-radius: 99px; padding: 2px 14px; }
+    .msg { font-size: clamp(18px, 3vw, 26px); font-weight: 900; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; font-weight: 700; font-size: 16px; border: none; cursor: pointer; border-radius: 99px; padding: 14px 36px; background: var(--red); color: #fff; }
+    .btn[hidden] { display: none; }
+    .when { color: #aaa; font-size: 14px; margin-top: 14px; text-align: center; }
+    .cta { margin-top: 32px; background: #fff; border-radius: 16px; padding: 32px 24px; text-align: center; }
+    .cta-t { font-size: clamp(20px, 3vw, 26px); font-weight: 900; margin-bottom: 8px; }
+    .cta p { font-size: 14px; color: #555; margin-bottom: 20px; }
+    .cta .btn { background: var(--line); font-size: 17px; padding: 16px 40px; }
+    .cta .line-ico { font-weight: 900; background: #fff; color: var(--line); border-radius: 5px; font-size: 11px; padding: 1px 6px; }
+    .cta .sub { display: block; margin-top: 16px; font-size: 14px; color: var(--red); text-decoration: underline; }
+    .note { font-size: 12px; color: #777; text-align: center; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K27M7VKP" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div class="top"><span>AI経営塾</span> 無料体験講義</div>
+  <main class="wrap" id="kw" data-api="https://horiemon.ai/wp-json/horiemon/v1/">
+    <div class="stage">
+      <video id="kv" playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none"></video>
+      <div class="ov" id="ko">
+        <p class="tag">録画配信</p>
+        <p class="msg" id="km">読み込み中…</p>
+        <button type="button" class="btn" id="kb" hidden>視聴を始める（音が出ます）</button>
+      </div>
+    </div>
+    <p class="when" id="kwhen"></p>
+    <div class="cta">
+      <p class="cta-t">AI経営塾へのご入会・ご相談</p>
+      <p>経営者限定・審査制です。公式LINEからご連絡ください。<br>今なら6ヶ月分の一括前払いで、入会金10万円が無料です。</p>
+      <a class="btn" id="kjoin" href="https://lin.ee/vv6fIon" target="_blank" rel="noopener"><span class="line-ico">LINE</span>LINEで入会・相談する</a>
+      <a class="sub" href="/keiei/">AI経営塾のご案内を見る</a>
+    </div>
+    <p class="note">録画した講義を、決まった時刻に配信しています。早送りはできません。</p>
+  </main>
+<script>
+(function(){
+var w=document.getElementById('kw');
+var v=document.getElementById('kv'),ov=document.getElementById('ko'),m=document.getElementById('km'),b=document.getElementById('kb'),wh=document.getElementById('kwhen');
+var api=w.getAttribute('data-api'),t=new URLSearchParams(location.search).get('t'),S=null,skew=0,on=false,fin=false,busy=false,lastLoad=0,started=false;
+function now(){return Date.now()+skew}
+function el(){return (now()-S.start*1000)/1000}
+function len(){return (v.duration&&isFinite(v.duration))?Math.min(S.dur,v.duration):S.dur}
+function pad(n){return (n<10?'0':'')+n}
+function hms(s){s=Math.max(0,Math.ceil(s));var h=Math.floor(s/3600),mi=Math.floor(s%3600/60);return (h?h+'時間':'')+(h||mi?mi+'分':'')+pad(s%60)+'秒'}
+function track(ev){var p=new URLSearchParams({t:t||'',ev:ev});fetch(api+'keiei-webinar-track',{method:'POST',body:p,keepalive:true}).catch(function(){})}
+function end(){if(fin)return;fin=true;on=false;ov.hidden=false;b.hidden=true;m.textContent='講義は終了しました。ご覧いただき、ありがとうございました。'}
+function load(cb){if(busy)return;busy=true;lastLoad=Date.now();
+fetch(api+'keiei-webinar-session?t='+encodeURIComponent(t||'')+'&_='+Date.now(),{cache:'no-store'}).then(function(r){
+if(r.status===404){busy=false;m.textContent='視聴ページが見つかりませんでした。お申し込み時のメールのリンクから開いてください。';return}
+return r.json().then(function(j){busy=false;S=j;skew=j.now*1000-Date.now();cb()})
+}).catch(function(){busy=false;if(!S)m.textContent='通信を再接続しています…';setTimeout(function(){load(cb)},4000)})}
+function tick(){if(on||fin||!S)return;var e=el();
+if(e>=S.dur){return end()}
+if(e<0){m.textContent='開始まで '+hms(-e);b.hidden=true}else{m.textContent='ただいま配信中です';b.hidden=!S.src}
+if(e>-60&&!S.src&&Date.now()-lastLoad>5000){load(function(){})}
+setTimeout(tick,1000)}
+function sync(){if(!on)return;var e=el();if(e>=len()-0.5){return}if(Math.abs(v.currentTime-e)>3){try{v.currentTime=e}catch(x){}}}
+b.addEventListener('click',function(){if(on||fin||!S||!S.src||el()<0||el()>=S.dur)return;on=true;ov.hidden=true;b.hidden=true;
+if(v.getAttribute('src')!==S.src)v.src=S.src;
+v.addEventListener('loadedmetadata',sync,{once:true});v.addEventListener('canplay',sync,{once:true});v.addEventListener('playing',sync,{once:true});
+var p=v.play();if(p&&p.catch)p.catch(function(){on=false;ov.hidden=false;b.hidden=false;m.textContent='もう一度「視聴を始める」を押してください';setTimeout(tick,1000)});
+if(!started){started=true;track('start');window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'keiei_trial_start'})}});
+v.addEventListener('play',sync);v.addEventListener('seeking',function(){if(on&&Math.abs(v.currentTime-el())>3)sync()});
+v.addEventListener('timeupdate',function(){if(on&&Math.abs(v.currentTime-el())>5)sync()});
+v.addEventListener('ended',function(){if(on&&el()>=len()-5){track('finish');end()}});
+load(function(){if(S.join)document.getElementById('kjoin').href=S.join;wh.textContent=S.name+' 様　'+S.label+'（録画配信）';if(S.poster)v.poster=S.poster;tick()});
+})();
+</script>
+</body>
+</html>
