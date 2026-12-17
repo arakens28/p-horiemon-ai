@@ -1135,14 +1135,14 @@ footer{
         <div class="date-card-availability"></div>
         <a href="https://square.link/u/EJGyAdf0" target="_blank" rel="noopener" class="peatix-btn" data-v="ZIHKEJ5PEDSCCLSE5THY54OJ">オンライン開催を申込む →</a>
       </div>
-      <div class="date-card" data-type="online" data-date="2026-12-20">
+      <div class="date-card" data-type="online" data-date="2026-12-20" data-canceled="1" style="opacity:.6;">
         <span class="date-card-type online">💻 オンライン</span>
         <div class="date-card-date">12/20(日)</div>
         <span style="display:inline-block;margin-top:.35rem;font-size:.75rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;background:#f0fdf4;color:#15803d;">使うAI：Codex</span>
         <div class="date-card-place">全国から参加可能</div>
         <div style="font-size:.72rem;color:var(--text-soft);margin-top:.2rem;">主催：AI学校本部</div>
-        <div class="date-card-availability"></div>
-        <a href="https://square.link/u/5yiGJTDU" target="_blank" rel="noopener" class="peatix-btn" data-v="6YOWAJJK5RZH3POEWJYMSTC4">オンライン開催を申込む →</a>
+        <div class="date-card-availability"><span style="color:#dc2626;font-weight:900;">開催中止</span></div>
+        <span style="display:block;margin-top:.7rem;text-align:center;background:#e5e7eb;color:#6b7280;font-size:.78rem;font-weight:700;padding:.45rem .8rem;border-radius:8px;">この日程は中止になりました</span>
       </div>
       <div class="date-card" data-type="online" data-date="2026-12-25">
         <span class="date-card-type online">💻 オンライン</span>
@@ -1343,6 +1343,7 @@ const SLOTS = {
   document.querySelectorAll('.date-card[data-date]').forEach(card=>{
     const d = new Date(card.dataset.date);
     const avail = card.querySelector('.date-card-availability');
+    if(card.dataset.canceled) return;
     if(d < today){
       card.style.opacity = '.45';
       card.style.cursor = 'default';
