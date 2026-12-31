@@ -152,7 +152,8 @@ function handlePayment_(paymentId) {
 function campInfo_(item) {
   const d = item.item_data;
   const ev = d.event || {};
-  const online = (ev.event_location_types || []).indexOf('IN_PERSON') === -1;
+  // Squareの会場設定が空でも、チケット説明文に「対面開催」とあれば対面として扱う（住所はAPIで登録できないため）
+  const online = (ev.event_location_types || []).indexOf('IN_PERSON') === -1 && !/対面開催/.test(d.description || '');
   const venueMatch = (d.description || '').match(/対面開催・([^）]+)）/);
   // チケット名に「半日Camp」とあれば半日Camp、それ以外は1日Camp
   const kind = /半日Camp/.test(d.name) ? '半日Camp' : '1日Camp';
